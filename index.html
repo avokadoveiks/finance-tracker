@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Personal Finance Tracker 💵</title>
+  <meta name="description" content="Simple personal finance tracker - add income and expenses, saved in LocalStorage." />
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <h1>Personal Finance Tracker 💵</h1>
+      <div class="balance" id="balance">Total Balance: $0.00</div>
+    </header>
+
+    <main class="main">
+      <!-- Summary section: totals and chart -->
+      <section id="summary" class="summary">
+        <div class="metric-card income-card">
+          <div class="metric-label">Total Income</div>
+          <div id="totalIncome" class="metric-value">$0.00</div>
+        </div>
+        <div class="metric-card expense-card">
+          <div class="metric-label">Total Expenses</div>
+          <div id="totalExpense" class="metric-value">$0.00</div>
+        </div>
+        <div id="chartCard" class="chart-card">
+          <canvas id="txChart" width="320" height="320" aria-label="Income vs Expenses chart" role="img"></canvas>
+        </div>
+      </section>
+
+      <section class="form">
+        <input id="desc" type="text" placeholder="Description" aria-label="Description">
+        <input id="amount" type="number" step="0.01" placeholder="Amount" aria-label="Amount">
+        <select id="type" aria-label="Type">
+          <option value="income">Income</option>
+          <option value="expense">Expense</option>
+        </select>
+        <button id="addBtn" class="btn">Add Transaction</button>
+      </section>
+
+      <section class="table-wrap">
+        <table class="tx-table" id="txTable">
+          <thead>
+            <tr>
+              <th>Description</th>
+              <th>Amount</th>
+              <th>Type</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody>
+            <!-- transactions -->
+          </tbody>
+        </table>
+      </section>
+    </main>
+
+    <footer class="footer">Transactions are saved locally in your browser.</footer>
+  </div>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

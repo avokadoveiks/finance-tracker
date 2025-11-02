@@ -1,0 +1,46 @@
+:root{--bg:#0a0a0a;--text:#ffffff;--accent:#00ffcc;--muted:#9aa0b4;--panel:#0f0f13}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;background:linear-gradient(180deg,var(--bg),#0f0f12);color:var(--text);font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,'Helvetica Neue',Arial}
+.app{max-width:920px;margin:36px auto;padding:20px}
+.header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:20px}
+.header h1{margin:0;font-size:1.25rem}
+.balance{color:var(--accent);font-weight:700;display:inline-block;padding:8px 12px;border-radius:12px;border:1px solid rgba(0,255,204,0.18);box-shadow:0 0 0 1px rgba(0,255,204,0.12),0 0 16px rgba(0,255,204,0.10);background:linear-gradient(180deg,rgba(0,255,204,0.06),rgba(0,0,0,0));transition:box-shadow 220ms ease, border-color 220ms ease}
+.balance.pulse{animation:balancePulse 900ms ease}
+@keyframes balancePulse{0%{box-shadow:0 0 0 0 rgba(0,255,204,0.00),0 0 0 rgba(0,255,204,0.00)}40%{box-shadow:0 0 0 1px rgba(0,255,204,0.22),0 0 24px rgba(0,255,204,0.18)}100%{box-shadow:0 0 0 1px rgba(0,255,204,0.12),0 0 16px rgba(0,255,204,0.10)}}
+.main{background:var(--panel);padding:18px;border-radius:12px;box-shadow:0 8px 24px rgba(0,0,0,0.6)}
+.summary{display:grid;grid-template-columns:1fr 1fr 1.2fr;gap:14px;margin-bottom:18px;align-items:stretch}
+.metric-card{background:rgba(255,255,255,0.02);border:1px solid rgba(255,255,255,0.06);border-radius:12px;padding:14px 16px;box-shadow:0 6px 18px rgba(0,0,0,0.25);transition:transform 180ms ease,border-color 180ms ease,box-shadow 180ms ease}
+.metric-card:hover{transform:translateY(-2px);border-color:rgba(255,255,255,0.12)}
+.metric-label{color:var(--muted);font-size:0.85rem;margin-bottom:6px}
+.metric-value{font-weight:800;font-size:1.2rem}
+.income-card .metric-value{color:var(--accent);text-shadow:0 0 10px rgba(0,255,204,0.18)}
+.expense-card .metric-value{color:#ff3366;text-shadow:0 0 10px rgba(255,51,102,0.18)}
+.chart-card{background:rgba(255,255,255,0.02);border:1px solid rgba(255,255,255,0.06);border-radius:12px;padding:10px;display:flex;align-items:center;justify-content:center}
+.chart-card.reveal, .metric-card.reveal{animation: fadeInUp 460ms ease}
+@keyframes fadeInUp{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.form{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:16px}
+.form input,.form select{background:transparent;border:1px solid rgba(255,255,255,0.06);padding:10px 12px;border-radius:8px;color:var(--text);min-width:140px}
+.btn{background:linear-gradient(180deg,var(--accent),#00e6b8);border:0;padding:10px 14px;border-radius:10px;color:#001;cursor:pointer;font-weight:700}
+.btn:active{transform:translateY(1px)}
+.table-wrap{overflow:auto;border-radius:10px}
+.tx-table{width:100%;border-collapse:collapse;min-width:560px}
+.tx-table thead th{padding:12px 16px;text-align:left;color:var(--muted);font-size:0.9rem;border-bottom:1px solid rgba(255,255,255,0.04)}
+.tx-table tbody td{padding:14px 16px;border-bottom:1px solid rgba(255,255,255,0.03)}
+.amount{font-weight:700}
+.income{color:var(--accent);text-shadow:0 0 8px rgba(0,255,204,0.12)}
+.expense{color:#ff3366;text-shadow:0 0 8px rgba(255,51,102,0.12)}
+.delete{background:transparent;border:0;color:var(--muted);cursor:pointer}
+
+/* transitions */
+.tx-table tbody tr{transition:opacity 320ms ease, transform 320ms ease, background-color 200ms ease}
+.tx-table tbody tr.added{animation: addRow 420ms ease}
+@keyframes addRow{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+.tx-table tbody tr.removed{animation: removeRow 320ms ease forwards}
+@keyframes removeRow{from{opacity:1;transform:none}to{opacity:0;transform:translateY(-8px);height:0;padding:0;margin:0}}
+/* subtle hover highlight */
+.tx-table tbody tr:hover{background:rgba(255,255,255,0.03);transform:translateY(-1px)}
+
+/* responsive */
+@media (max-width:640px){.form input,.form select{min-width:120px}.header{flex-direction:column;align-items:flex-start;gap:8px}}
+@media (max-width:860px){.summary{grid-template-columns:1fr;}}
